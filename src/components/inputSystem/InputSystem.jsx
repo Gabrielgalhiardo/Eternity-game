@@ -5,8 +5,8 @@ import './ImputSystem.css';
 function InputSystem({ gameLength, playTrigger, onGameEnd, setCompletedNumbers }) {
     const [numbersPlayer, setNumbersPlayer] = useState(Array(gameLength).fill(''));
     const [displaySortedNumbers, setDisplaySortedNumbers] = useState(Array(gameLength).fill('-'));
-    const intervalRef = useRef(null);
     const [matchResults, setMatchResults] = useState([]);
+    const intervalRef = useRef(null);
 
     useEffect(() => {
         const isComplete = numbersPlayer.every(num => num !== '');
@@ -19,29 +19,25 @@ function InputSystem({ gameLength, playTrigger, onGameEnd, setCompletedNumbers }
             return;
         }
 
-        setMatchResults([]); 
-
+        setMatchResults([]);
         const finalSortedNumbers = [];
         for (let i = 0; i < gameLength; i++) {
             finalSortedNumbers.push(Math.floor(Math.random() * 10).toString());
         }
-        console.log("Número sorteado (final):", finalSortedNumbers.join(''));
+        console.log("Número final:", finalSortedNumbers.join(''));
 
-        let count = 0;
-        const animationDuration = 2000;
-        const intervalTime = 100;
-
-        intervalRef.current = setInterval(() => {
+        const animationInterval = setInterval(() => {
             const randomDigits = Array.from({ length: gameLength }, () => Math.floor(Math.random() * 10).toString());
             setDisplaySortedNumbers(randomDigits);
-            count += intervalTime;
-            if (count >= animationDuration) {
-                clearInterval(intervalRef.current);
-                setDisplaySortedNumbers(finalSortedNumbers);
-            }
-        }, intervalTime);
+        }, 100);
 
-        setTimeout(() => {
+        const animationDuration = 2000;
+        const PAUSE_DURATION = 1500;
+
+        const gameEndTimeout = setTimeout(() => {
+            clearInterval(animationInterval);
+            setDisplaySortedNumbers(finalSortedNumbers);
+
             let acertos = 0;
             const newMatchResults = finalSortedNumbers.map((sortedDigit, index) => {
                 const playerDigit = numbersPlayer[index];
@@ -53,14 +49,20 @@ function InputSystem({ gameLength, playTrigger, onGameEnd, setCompletedNumbers }
             });
             
             setMatchResults(newMatchResults);
-            onGameEnd(acertos);
-            setNumbersPlayer(Array(gameLength).fill(''));
-        }, animationDuration + 2000);
+
+            setTimeout(() => {
+                onGameEnd(acertos);
+                setNumbersPlayer(Array(gameLength).fill(''));
+                setMatchResults([]); 
+            }, PAUSE_DURATION);
+
+        }, animationDuration);
 
         return () => {
-            clearInterval(intervalRef.current);
+            clearInterval(animationInterval);
+            clearTimeout(gameEndTimeout);
         };
-    }, [playTrigger, gameLength, onGameEnd]);
+    }, [playTrigger]);
 
     return (
         <div>
@@ -72,7 +74,7 @@ function InputSystem({ gameLength, playTrigger, onGameEnd, setCompletedNumbers }
                     </li>
                 ))}
             </ul>
-            <p style={{marginTop: '20px'}}>Seus números:</p>
+            <p style={{ marginTop: '20px' }}>Seus números:</p>
             <MaskedInput
                 gameLength={gameLength}
                 value={numbersPlayer}

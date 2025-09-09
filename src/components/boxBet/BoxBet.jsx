@@ -23,8 +23,12 @@ function BoxBet(props) {
         setBetValue(Number(event.target.value));
     };
 
+
     const handleBetSubmit = () => {
         if (isPlaying || !completedNumbers || betValue <= 0 || betValue > player.coins) return;
+
+        setGanhos(0);
+
         setIsPlaying(true);
         setPlayTrigger(prev => prev + 1);
     };
