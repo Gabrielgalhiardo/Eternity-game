@@ -1,0 +1,58 @@
+.box-bet-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: relative;
+}
+
+.container-bet-input-value {
+  display: block;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-shadow: 0 0 10px #000000;
+  border-top: 2px solid rgb(163, 160, 160);
+  border-right: 2px solid rgb(163, 160, 160);
+  border-bottom: 2px solid rgb(163, 160, 160);
+  border-radius: 10px;
+  padding: 20px;  
+  position: absolute;
+  width: 150px;
+  height: 170px;
+  left: 300px;
+
+}
+
+.container-bet-input-value:hover{
+    box-shadow: 0 0 20px #61dafb;
+    border: 2px solid #61dafb;
+    transition: all 0.3s ease;
+}
+
+.input-bet-value{
+  text-align: center;
+  border-radius: 5px;
+  height: 20px;
+  width: 120px;
+}
+
+.button-bet{
+  background-color: blue;
+  width: 100px;
+  height: 40px;
+  font-size: 14px;
+}
+
+.button-bet:disabled{
+  background-color: rgb(170, 170, 165);
+  font-size: 13px;
+
+}
+
+.lucro{
+  color: green;
+}
+
+.prejuiso{
+  color: red;
+}

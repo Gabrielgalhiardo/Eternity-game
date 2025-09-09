@@ -1,0 +1,28 @@
+.masked-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em; 
+  font-size: 1.5em; 
+}
+
+.masked-input input {
+  width: 1em;
+  height: 1em; 
+  text-align: center; 
+  font-size: 1.5em;
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.masked-input input:focus {
+  border-color: #007bff; 
+}
+
+
+.masked-input input.correct {
+  background-color: #00fd37; 
+  color: #ffffff; 
+}

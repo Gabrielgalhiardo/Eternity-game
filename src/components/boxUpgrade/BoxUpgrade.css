@@ -1,0 +1,31 @@
+.box-upgrade-buttons {
+  max-height: 300px; 
+  overflow-y: auto;  
+  display: flex;
+  flex-direction: column; 
+  gap: 8px; 
+  padding-right: 8px;
+}
+
+/* largura da barra de rolagem */
+.box-upgrade-buttons::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* cor do “trilho” da barra */
+.box-upgrade-buttons::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+
+/* cor do “polegar” (a parte que você arrasta) */
+.box-upgrade-buttons::-webkit-scrollbar-thumb {
+  background: #03336b; /* cor bonita */
+  border-radius: 4px;
+}
+
+/* cor quando você passa o mouse */
+.box-upgrade-buttons::-webkit-scrollbar-thumb:hover {
+  background: #357ABD;
+}
+

@@ -1,0 +1,62 @@
+.box{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 0 10px #000000;
+    border: 2px solid rgb(163, 160, 160);
+    border-radius: 10px;
+    width: 300px;
+    height: 300px;
+}
+
+.box:hover{
+    box-shadow: 0 0 20px #61dafb;
+    border: 2px solid #61dafb;
+    transition: all 0.3s ease;
+}
+
+.place-of-currency{
+    height: 20%;
+    margin-top: 20px;
+}
+
+.image{
+    height: 100px;
+    width: 100px;
+}
+
+.image-container{
+    height: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button-container{
+    height: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.button-currency{
+    width: 200px;
+    height: 40px;
+    background-color: rgb(17, 103, 149);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+.button-currency:hover{
+    background-color: rgb(34, 117, 194);
+}
+
+.button-currency:active{
+    background-color: rgb(2, 100, 142);
+    transform: scale(0.98);
+}

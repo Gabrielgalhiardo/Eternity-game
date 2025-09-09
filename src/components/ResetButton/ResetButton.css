@@ -1,0 +1,18 @@
+.reset-button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    margin: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #ff6b6b;
+    color: white;
+    transition: background-color 0.3s ease;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+.reset-button:hover {
+    background-color: #ff4c4c;
+}

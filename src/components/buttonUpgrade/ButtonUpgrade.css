@@ -1,0 +1,58 @@
+.button-upgrade-button {
+    width: 250px;
+    height: 80px;
+    background: linear-gradient(145deg, #1c8adb, #146ba8);
+    border: 2px solid #0e4f75;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgb(0, 0, 0);
+    transition: all 0.2s ease;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.button-upgrade-button:hover {
+    background: linear-gradient(145deg, #2c9cf0, #1d7bbf);
+    transform: scale(1.02);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+.button-upgrade-button:active {
+    background: linear-gradient(145deg, #106496, #0a476c);
+    transform: scale(0.98);
+}
+
+.button-upgrade-button:disabled {
+    background: #343434;
+    color: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+    text-shadow: none;
+    transform: none;
+    border: 2px solid #333;
+}
+
+.upgrade-title {
+    font-size: 14px;
+    margin-bottom: 4px;
+    font-weight: bold;
+    color: #27e20e;
+    text-shadow: 1px 1px 3px #000;
+}
+
+.upgrade-info {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.upgrade-price,
+.upgrade-level {
+    text-shadow: 1px 1px 1px #000;
+}
+
